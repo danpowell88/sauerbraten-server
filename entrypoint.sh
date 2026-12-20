@@ -1,5 +1,5 @@
 #!/bin/sh
-# Seed /data/server-init.cfg once (yours afterwards), then run the server with /data as its home.
+# Seed /data/server-init.cfg once (yours afterwards), then run the server in /data.
 set -eu
 if [ ! -f /data/server-init.cfg ]; then
   cat > /data/server-init.cfg <<'CFG'
@@ -13,4 +13,4 @@ serverbotlimit 8
 CFG
 fi
 # shellcheck disable=SC2086
-exec stdbuf -oL -eL /opt/sauer/sauer_server -q/data $EXTRA_ARGS
+exec stdbuf -oL -eL /opt/sauer/sauer_server $EXTRA_ARGS
